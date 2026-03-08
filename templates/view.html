@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>View Timetable</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>View Timetable - {{selected_year}} Year {{selected_section}} Section</h2>
+<table>
+
+<tr>
+    <th>Day</th>
+    <th>P1</th>
+    <th>P2</th>
+    <th>P3</th>
+    <th class="break-col"></th>
+    <th>P4</th>
+    <th>P5</th>
+</tr>
+
+{% for day in days %}
+<tr>
+
+<td>{{ day }}</td>
+
+<td>{{ timetable.get(day, [""]*5)[0] }}</td>
+<td>{{ timetable.get(day, [""]*5)[1] }}</td>
+<td>{{ timetable.get(day, [""]*5)[2] }}</td>
+{% if loop.first %}
+<td rowspan="{{days|length}}" class="break-col" style="background-color:#fdf25d;;">
+<strong style="font-size:22px;">
+B<br>
+ <br>
+R<br>
+ <br>
+E<br>
+ <br>
+A<br>
+ <br>
+K
+
+</strong>
+</td>
+{% endif %}
+
+<td>{{ timetable.get(day, [""]*5)[3] }}</td>
+<td>{{ timetable.get(day, [""]*5)[4] }}</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<h3>Subject Faculty Details</h3>
+
+<table>
+
+<tr>
+<th>S.No</th>
+<th>Mnemonic</th>
+<th>Subject Code</th>
+<th>Subject</th>
+<th>Faculty</th>
+</tr>
+
+{% for row in faculty_data %}
+<tr>
+<td>{{ loop.index }}</td>
+<td>{{ row.mnemonic }}</td>
+<td>{{ row.code }}</td>
+<td>{{ row.subject }}</td>
+<td>{{ row.faculty }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<a href="/create?year={{selected_year}}&section={{selected_section}}">Edit Timetable</a>
+<br>
+<a href="/">Back to Home</a>
+
+<br><br>
+
+</body>
+
+</html>

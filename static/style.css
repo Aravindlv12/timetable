@@ -1,0 +1,86 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    background: #fff;
+    padding: 40px 60px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    margin: 50px auto;
+    width: 500px;
+}
+
+h1, h2, h3, h4 {
+    color: #007bff;
+}
+
+.menu a, table a {
+    display: inline-block;
+    background: #007bff;
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    margin: 2px;
+    border-radius: 5px;
+}
+
+.menu a:hover, table a:hover {
+    background: #0056b3;
+}
+
+/* Table Styling */
+
+table {
+    border-collapse: collapse;
+    margin: auto;
+    width: 80%;
+}
+
+th, td {
+    border: 1px solid #444;
+    padding: 8px;
+    text-align: center;
+}
+
+th {
+    background: #007bff;
+    color: white;
+}
+
+/* BREAK COLUMN */
+
+.break-col{
+    background:#eaeaea;
+    font-weight:bold;
+    vertical-align:middle;
+    width:40px;
+    text-align:center;
+}
+
+/* Dropdown Styling */
+
+table select {
+    background-color: #e0e0e0;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+table select.filled {
+    background-color: #c6f6d5;
+}
+.break-col{
+    background:#eaeaea;
+    width:60px;
+    text-align:center;
+    vertical-align:middle;
+    font-weight:bold;   /* makes BREAK bold */
+   background-color:#f5f5f5;
+    line-height:1.8;
+    font-size:22px;
+}

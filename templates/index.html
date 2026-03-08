@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>College Timetable System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #1e3a8a;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            padding: 30px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 220px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .drilldown {
+            display: none;
+            margin-top: 40px;
+            text-align: center;
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .drilldown select {
+            padding: 8px 12px;
+            margin-right: 20px;
+            border-radius: 8px;
+            border: 1px solid #d1d5db;
+            font-size: 16px;
+        }
+
+        .drilldown button {
+            padding: 10px 25px;
+            background: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .drilldown button:hover {
+            background: #4338ca;
+            transform: translateY(-2px);
+        }
+
+        @media(max-width: 600px){
+            .cards {
+                flex-direction: column;
+                align-items: center;
+            }
+            .card {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>College Timetable System</h1>
+
+    <div class="cards">
+        <div class="card" onclick="showDrill('create')">Create / Edit Timetable</div>
+        <div class="card" onclick="showDrill('view')">View Timetable</div>
+    </div>
+
+    <div class="drilldown" id="drilldownForm">
+        <form id="timetableForm" method="get">
+            <label for="year">Year:</label>
+            <select name="year" id="year">
+                {% for y in years %}
+                <option value="{{y}}">{{y}}</option>
+                {% endfor %}
+            </select>
+
+            <label for="section">Section:</label>
+            <select name="section" id="section">
+                {% for s in sections %}
+                <option value="{{s}}">{{s}}</option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" id="formButton">Go</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    function showDrill(action) {
+        const form = document.getElementById('drilldownForm');
+        form.style.display = 'block';
+        const timetableForm = document.getElementById('timetableForm');
+        if(action === 'create') {
+            timetableForm.action = '/create';
+            document.getElementById('formButton').innerText = 'Create / Edit';
+        } else if(action === 'view') {
+            timetableForm.action = '/view';
+            document.getElementById('formButton').innerText = 'View';
+        }
+        form.scrollIntoView({behavior: "smooth"});
+    }
+</script>
+
+</body>
+</html>

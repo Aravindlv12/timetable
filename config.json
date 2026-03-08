@@ -1,0 +1,21 @@
+{
+  "days": ["Monday", "Tuesday", "Wednesday", "MED", "Friday", "Saturday"],
+
+  "periods": ["P1", "P2", "P3", "P4", "P5"],
+
+  "years": ["1st", "2nd", "3rd"],
+
+  "sections": ["A", "B"],
+
+  "year_subjects": {
+    "1st": ["Tamil", "English", "Maths", "SCI", "Social"],
+    "2nd": ["CC", "NCC", "ARC", "NE", "AA"],
+    "3rd": ["NA", "TV", "QRC", "MC", "KL"]
+  },
+
+  "faculty_per_class": {
+    "1st": ["Niz", "Ram", "Siva", "Kumar", "Anu"],
+    "2nd": ["Raj", "Deepa", "Mani", "Arun", "Divya"],
+    "3rd": ["Vijay", "Meena", "Hari", "Bala", "Rani"]
+  }
+}

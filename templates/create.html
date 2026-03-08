@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create / Edit Timetable</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<br><br>
+
+<h3>Subject Faculty Details</h3>
+
+<body>
+
+<h2>Create / Edit Timetable</h2>
+
+<form method="post" action="/save">
+Year:
+<select name="year" onchange="this.form.submit()">
+    {% for y in years %}
+    <option value="{{y}}" {% if selected_year==y %}selected{% endif %}>{{y}}</option>
+    {% endfor %}
+</select>
+
+Section:
+<select name="section" onchange="this.form.submit()">
+    {% for s in sections %}
+    <option value="{{s}}" {% if selected_section==s %}selected{% endif %}>{{s}}</option>
+    {% endfor %}
+</select>
+
+<br><br>
+
+<table>
+
+<tr>
+<th>Day</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th class="break-col"></th>
+<th>P4</th>
+<th>P5</th>
+</tr>
+
+{% for day in days %}
+<tr>
+
+<td>{{day}}</td>
+
+<td>
+<select name="{{day}}_P1">
+<option value="">Select</option>
+{% for subj in year_subjects[selected_year] %}
+<option value="{{subj}}" {% if timetable.get(day,[""]*5)[0]==subj %}selected{% endif %}>{{subj}}</option>
+{% endfor %}
+</select>
+</td>
+
+<td>
+<select name="{{day}}_P2">
+<option value="">Select</option>
+{% for subj in year_subjects[selected_year] %}
+<option value="{{subj}}" {% if timetable.get(day,[""]*5)[1]==subj %}selected{% endif %}>{{subj}}</option>
+{% endfor %}
+</select>
+</td>
+
+<td>
+<select name="{{day}}_P3">
+<option value="">Select</option>
+{% for subj in year_subjects[selected_year] %}
+<option value="{{subj}}" {% if timetable.get(day,[""]*5)[2]==subj %}selected{% endif %}>{{subj}}</option>
+{% endfor %}
+</select>
+</td>
+
+{% if loop.first %}
+<td rowspan="{{days|length}}" class="break-col" style="background-color:#fdf25d;">
+<strong style="font-size:22px;">
+B<br><br>
+R<br><br>
+E<br><br>
+A<br><br>
+K
+</strong>
+</td>
+{% endif %}
+
+<td>
+<select name="{{day}}_P4">
+<option value="">Select</option>
+{% for subj in year_subjects[selected_year] %}
+<option value="{{subj}}" {% if timetable.get(day,[""]*5)[3]==subj %}selected{% endif %}>{{subj}}</option>
+{% endfor %}
+</select>
+</td>
+
+<td>
+<select name="{{day}}_P5">
+<option value="">Select</option>
+{% for subj in year_subjects[selected_year] %}
+<option value="{{subj}}" {% if timetable.get(day,[""]*5)[4]==subj %}selected{% endif %}>{{subj}}</option>
+{% endfor %}
+</select>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+<button type="submit">Save Timetable</button>
+</form>
+
+
+<h3>Subject Faculty Details</h3>
+
+<form method="post" action="/save-faculty">
+
+<input type="hidden" name="year" value="{{selected_year}}">
+<input type="hidden" name="section" value="{{selected_section}}">
+
+<table>
+
+<tr>
+<th>S.No</th>
+<th>Mnemonic</th>
+<th>Subject Code</th>
+<th>Subject</th>
+<th>Faculty</th>
+</tr>
+
+{% for row in faculty_data %}
+<tr>
+
+<td>{{loop.index}}</td>
+
+<td>
+<input type="text"
+       name="mnemonic_{{loop.index}}"
+       value="{{row.mnemonic}}"
+       style="width:80px;">
+</td>
+
+<td>
+<input type="text"
+       name="code_{{loop.index}}"
+       value="{{row.code}}"
+       style="width:80px;">
+</td>
+
+<td>
+{{row.subject}}
+</td>
+
+<td>
+
+<select name="faculty_{{loop.index}}">
+
+<option value="">Select</option>
+
+{% for f in faculty_list %}
+
+<option value="{{f}}"
+{% if row.faculty == f %}selected{% endif %}
+>
+{{f}}
+</option>
+
+{% endfor %}
+
+</select>
+
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<br>
+
+<button type="submit">Save Faculty Details</button>
+
+</form>
+
+<br>
+<a href="/view?year={{selected_year}}&section={{selected_section}}">View Timetable</a>
+<br>
+<a href="/">Back to Home</a>
+<br><br>
+</body>
+</html>
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const selects = document.querySelectorAll("table select");
+        selects.forEach(function(sel) {
+            if(sel.value) {
+                sel.classList.add("filled");
+            }
+            sel.addEventListener("change", function() {
+                if(sel.value) {
+                    sel.classList.add("filled");
+                } else {
+                    sel.classList.remove("filled");
+                }
+            });
+        });
+    });
+</script>
