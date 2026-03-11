@@ -1,159 +1,125 @@
 <html>
-
 <head>
-
 <title>Timetable</title>
-
 <style>
-
 body{
-font-family: Arial, sans-serif;
-background:#f4f6f9;
-margin:0;
-padding:20px;
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
 }
-
 .container{
-max-width:1100px;
-margin:auto;
+    max-width:1100px;
+    margin:auto;
 }
-
 h2{
-text-align:center;
-margin-bottom:30px;
+    text-align:center;
+    margin-bottom:30px;
 }
-
 .card{
-background:white;
-padding:25px;
-border-radius:10px;
-box-shadow:0 5px 15px rgba(0,0,0,0.1);
-margin-bottom:30px;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+    margin-bottom:30px;
 }
-
 table{
-width:100%;
-border-collapse:collapse;
+    width:100%;
+    border-collapse:collapse;
 }
-
 th{
-background:#3f51b5;
-color:white;
-padding:10px;
+    background:#3f51b5;
+    color:white;
+    padding:10px;
 }
-
 td{
-padding:8px;
-border:1px solid #ddd;
-text-align:center;
+    padding:8px;
+    border:1px solid #ddd;
+    text-align:center;
 }
-
 input{
-width:100%;
-padding:6px;
-border:1px solid #ccc;
-border-radius:4px;
+    width:100%;
+    padding:6px;
+    border:1px solid #ccc;
+    border-radius:4px;
 }
-
 select{
-padding:6px;
-border-radius:4px;
-border:1px solid #ccc;
+    padding:6px;
+    border-radius:4px;
+    border:1px solid #ccc;
 }
-
 button{
-padding:8px 14px;
-border:none;
-border-radius:6px;
-cursor:pointer;
-font-weight:bold;
+    padding:8px 14px;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-weight:bold;
 }
-
 .primary{background:#3f51b5;color:white;}
 .secondary{background:#28a745;color:white;}
 .warning{background:#ff9800;color:white;}
 .danger{background:#e53935;color:white;}
-
 #deleteCellBtn:disabled{
-background:#ccc;
-cursor:not-allowed;
+    background:#ccc;
+    cursor:not-allowed;
 }
-
 .selected{
-background:#c5eaca !important;
+    background:#c5eaca !important;
 }
-
 </style>
-
 </head>
-
 <body>
-
 <div class="container">
 
 <h2>Create Timetable - Year {{year}} Section {{section}}</h2>
 
-
 <!-- TIMETABLE -->
-
 <div class="card">
-
 <h3>Timetable</h3>
 
 {% if timetable %}
-
 <form method="post" action="/update-timetable">
-
 <input type="hidden" name="year" value="{{year}}">
 <input type="hidden" name="section" value="{{section}}">
 
 <table>
     <tr>
-        <th>Row</th> <!-- Roman numeral -->
+        <th>Day</th>
         {% for p in periods %}
         <th>{{ p }}</th>
         {% endfor %}
     </tr>
 
-    {% for day, periods_row in timetable.items() %}
+    {% for day in row_order %}
     <tr>
-        <!-- Use loop.index0 for 0-based index to pick from row_nums -->
-        <td><b>{{ row_nums[loop.index0] }}</b></td>
-        {% for p in periods_row %}
-        <td>{{ p }}</td>
+        <td><b>{{ day }}</b></td>
+        {% for subject in timetable[day] %}
+        <td>
+            <input type="text" name="{{day}}_{{loop.index}}" value="{{subject}}">
+        </td>
         {% endfor %}
     </tr>
     {% endfor %}
 </table>
 
 <br>
-
 <button class="secondary">Update Timetable</button>
-
 </form>
-
-{% else %}
-
-<p>No timetable generated yet.</p>
-
+<br>
+<form action="/" method="get">
+    <button class="warning">Back to Home</button>
+</form>
 {% endif %}
-
 </div>
 
-
 <!-- FACULTY -->
-
 <div class="card">
-
 <h3>Faculty Subject Input</h3>
-
 <form method="post" action="/save-faculty">
-
 <input type="hidden" name="year" value="{{year}}">
 <input type="hidden" name="section" value="{{section}}">
 
 <table id="facultyTable">
-
 <tr>
 <th>Subject</th>
 <th>Teacher</th>
@@ -162,297 +128,187 @@ background:#c5eaca !important;
 </tr>
 
 {% if faculty and faculty|length > 0 %}
-
 {% for f in faculty %}
-
 <tr onclick="selectFacultyRow(this)">
-
+<td><input name="subject_{{loop.index}}" value="{{f['subject']}}"></td>
+<td><input name="teacher_{{loop.index}}" value="{{f['teacher']}}"></td>
 <td>
-<input name="subject_{{loop.index}}" value="{{f['subject']}}">
-</td>
-
-<td>
-<input name="teacher_{{loop.index}}" value="{{f['teacher']}}">
-</td>
-
-<td>
-
 <select name="type_{{loop.index}}">
 <option value="theory" {% if f['type']=="theory" %}selected{% endif %}>Theory</option>
 <option value="lab" {% if f['type']=="lab" %}selected{% endif %}>Lab</option>
 </select>
-
 </td>
-
-<td>
-<input type="number" name="occurrence_{{loop.index}}" value="{{f['occurrence']}}" oninput="updateTotals()">
-</td>
-
+<td><input type="number" name="occurrence_{{loop.index}}" value="{{f['occurrence']}}" oninput="updateTotals()"></td>
 </tr>
-
 {% endfor %}
-
 {% else %}
-
 <tr onclick="selectFacultyRow(this)">
-
 <td><input name="subject_1"></td>
 <td><input name="teacher_1"></td>
-
 <td>
 <select name="type_1">
 <option value="theory">Theory</option>
 <option value="lab">Lab</option>
 </select>
 </td>
-
-<td>
-<input type="number" name="occurrence_1" oninput="updateTotals()">
-</td>
-
+<td><input type="number" name="occurrence_1" oninput="updateTotals()"></td>
 </tr>
-
 {% endif %}
-
 </table>
 
 <br>
-
 <button type="button" class="warning" onclick="addRow()">Add Row</button>
-
-<button type="button" id="deleteCellBtn" onclick="deleteSelected()" disabled>
-Delete Selected
-</button>
+<button type="button" id="deleteCellBtn" onclick="deleteSelected()" disabled>Delete Selected</button>
 
 <br><br>
-
 <b>Total Subjects:</b> <span id="totalSubjects">0</span>
 <br>
 <b>Total Classes Reserved:</b> <span id="totalClasses">0</span> / 30
-
 <br><br>
-
 <button class="primary">Save Faculty</button>
-
 </form>
 
 <br>
-
 <button class="secondary" onclick="copyToSectionB()">Copy A → B Section</button>
-
 </div>
-
 
 <!-- GENERATE -->
-
 <div class="card">
-
 <h3>Generate Timetable</h3>
-
 <form method="post" action="/generate" onsubmit="return validateTotal()">
-
 <input type="hidden" name="year" value="{{year}}">
 <input type="hidden" name="section" value="{{section}}">
-
 <button class="secondary">Generate Timetable</button>
-
 </form>
-
 </div>
 
 </div>
-
 
 <script>
-
+// Assign Jinja variables to JS variables
+const year = "{{year}}";
+const section = "{{section}}";
 let rowCount = parseInt("{{ faculty|length if faculty else 1 }}");
 
-let selectedCell=null;
-let selectedRow=null;
+let selectedCell = null;
+let selectedRow = null;
 
-
-function addRow(){
-
-rowCount++;
-
-let table=document.getElementById("facultyTable");
-
-let row=table.insertRow();
-
-row.setAttribute("onclick","selectFacultyRow(this)");
-
-row.innerHTML=`
-<td><input name="subject_${rowCount}"></td>
-<td><input name="teacher_${rowCount}"></td>
-<td>
-<select name="type_${rowCount}">
-<option value="theory">Theory</option>
-<option value="lab">Lab</option>
-</select>
-</td>
-<td>
-<input type="number" name="occurrence_${rowCount}" oninput="updateTotals()">
-</td>
-`;
-
-updateTotals();
-
+// Add a new row to the faculty table
+function addRow() {
+    rowCount++;
+    let table = document.getElementById("facultyTable");
+    let row = table.insertRow();
+    row.setAttribute("onclick", "selectFacultyRow(this)");
+    row.innerHTML = `
+        <td><input name="subject_${rowCount}"></td>
+        <td><input name="teacher_${rowCount}"></td>
+        <td>
+            <select name="type_${rowCount}">
+                <option value="theory">Theory</option>
+                <option value="lab">Lab</option>
+            </select>
+        </td>
+        <td>
+            <input type="number" name="occurrence_${rowCount}" oninput="updateTotals()">
+        </td>
+    `;
+    updateTotals();
 }
 
-
-function selectCell(cell){
-
-clearSelections();
-
-selectedCell=cell;
-
-cell.classList.add("selected");
-
-document.getElementById("deleteCellBtn").disabled=false;
-
+// Select a single cell
+function selectCell(cell) {
+    clearSelections();
+    selectedCell = cell;
+    cell.classList.add("selected");
+    document.getElementById("deleteCellBtn").disabled = false;
 }
 
-
-function selectFacultyRow(row){
-
-clearSelections();
-
-selectedRow=row;
-
-row.classList.add("selected");
-
-document.getElementById("deleteCellBtn").disabled=false;
-
+// Select an entire row in the faculty table
+function selectFacultyRow(row) {
+    clearSelections();
+    selectedRow = row;
+    row.classList.add("selected");
+    document.getElementById("deleteCellBtn").disabled = false;
 }
 
-
-function clearSelections(){
-
-if(selectedCell){
-selectedCell.classList.remove("selected");
-selectedCell=null;
+// Clear selected cell/row
+function clearSelections() {
+    if (selectedCell) {
+        selectedCell.classList.remove("selected");
+        selectedCell = null;
+    }
+    if (selectedRow) {
+        selectedRow.classList.remove("selected");
+        selectedRow = null;
+    }
 }
 
-if(selectedRow){
-selectedRow.classList.remove("selected");
-selectedRow=null;
+// Delete selected cell or row
+function deleteSelected() {
+    if (selectedCell) {
+        selectedCell.value = "";
+        selectedCell.classList.remove("selected");
+        selectedCell = null;
+    } else if (selectedRow) {
+        selectedRow.remove();
+        selectedRow = null;
+        updateTotals();
+    }
+    document.getElementById("deleteCellBtn").disabled = true;
 }
 
+// Update totals for faculty subjects and classes
+function updateTotals() {
+    let occInputs = document.querySelectorAll("input[name^='occurrence_']");
+    let totalClasses = 0;
+    let totalSubjects = 0;
+
+    occInputs.forEach(input => {
+        if (input.value) {
+            totalClasses += parseInt(input.value);
+            totalSubjects++;
+        }
+    });
+
+    document.getElementById("totalSubjects").innerText = totalSubjects;
+    document.getElementById("totalClasses").innerText = totalClasses;
 }
 
-
-function deleteSelected(){
-
-if(selectedCell){
-
-selectedCell.value="";
-
-selectedCell.classList.remove("selected");
-
-selectedCell=null;
-
+// Validate that total classes = 30 before generating timetable
+function validateTotal() {
+    let total = parseInt(document.getElementById("totalClasses").innerText);
+    if (total != 30) {
+        alert("Total classes must equal 30");
+        return false;
+    }
+    return true;
 }
 
-else if(selectedRow){
+// Copy faculty from Section A to Section B
+function copyToSectionB() {
+    if (section !== "A") {
+        alert("Copy works only from Section A");
+        return;
+    }
 
-selectedRow.remove();
-
-selectedRow=null;
-
-updateTotals();
-
+    fetch("/copy-faculty", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+            year: year,
+            from_section: "A",
+            to_section: "B"
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        alert("Faculty copied to Section B");
+    });
 }
 
-document.getElementById("deleteCellBtn").disabled=true;
-
-}
-
-
-function updateTotals(){
-
-let occInputs=document.querySelectorAll("input[name^='occurrence_']");
-
-let totalClasses=0;
-let totalSubjects=0;
-
-occInputs.forEach(input=>{
-
-if(input.value){
-
-totalClasses+=parseInt(input.value);
-
-totalSubjects++;
-
-}
-
-});
-
-document.getElementById("totalSubjects").innerText=totalSubjects;
-document.getElementById("totalClasses").innerText=totalClasses;
-
-}
-
-
-function validateTotal(){
-
-let total=parseInt(document.getElementById("totalClasses").innerText);
-
-if(total!=30){
-
-alert("Total classes must equal 30");
-
-return false;
-
-}
-
-return true;
-
-}
-
-
-function copyToSectionB(){
-
-if("{{section}}"!=="A"){
-
-alert("Copy works only from Section A");
-
-return;
-
-}
-
-fetch("/copy-faculty",{
-
-method:"POST",
-
-headers:{"Content-Type":"application/json"},
-
-body:JSON.stringify({
-
-year:"{{year}}",
-
-from_section:"A",
-
-to_section:"B"
-
-})
-
-})
-
-.then(res=>res.json())
-
-.then(data=>{
-
-alert("Faculty copied to Section B");
-
-});
-
-}
-
-
-window.onload=updateTotals;
+// Update totals on page load
+window.onload = updateTotals;
 
 </script>
-
 </body>
-
 </html>
