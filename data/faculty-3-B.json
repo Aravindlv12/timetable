@@ -1,0 +1,50 @@
+[
+    {
+        "subject": ".NET",
+        "teacher": "Devi",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "CLOUD",
+        "teacher": "Kannan",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "CYBER",
+        "teacher": "Bala",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "SC",
+        "teacher": "BalaKarthika",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "mini-lab",
+        "teacher": "Rangas",
+        "type": "lab",
+        "occurrence": 3
+    },
+    {
+        "subject": ".net-lab",
+        "teacher": "Devis",
+        "type": "lab",
+        "occurrence": 3
+    },
+    {
+        "subject": "mini-lab",
+        "teacher": "Rangas",
+        "type": "lab",
+        "occurrence": 2
+    },
+    {
+        "subject": ".net-lab",
+        "teacher": "Devis",
+        "type": "lab",
+        "occurrence": 2
+    }
+]

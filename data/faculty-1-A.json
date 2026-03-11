@@ -1,0 +1,50 @@
+[
+    {
+        "subject": "Tamil",
+        "teacher": "Ravi",
+        "type": "theory",
+        "occurrence": 4
+    },
+    {
+        "subject": "English",
+        "teacher": "vinay",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "Maths",
+        "teacher": "shruti",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "Science",
+        "teacher": "samantha",
+        "type": "theory",
+        "occurrence": 4
+    },
+    {
+        "subject": "Social",
+        "teacher": "Alia",
+        "type": "theory",
+        "occurrence": 5
+    },
+    {
+        "subject": "Physics-lab",
+        "teacher": "MS",
+        "type": "lab",
+        "occurrence": 3
+    },
+    {
+        "subject": "chemistry-lab",
+        "teacher": "Siva",
+        "type": "lab",
+        "occurrence": 2
+    },
+    {
+        "subject": "Bio-lab",
+        "teacher": "Devi",
+        "type": "lab",
+        "occurrence": 2
+    }
+]

@@ -1,0 +1,44 @@
+{
+    "I": [
+        "English",
+        "Maths",
+        "Science",
+        "chemistry-lab",
+        "chemistry-lab"
+    ],
+    "II": [
+        "Physics-lab",
+        "Physics-lab",
+        "Physics-lab",
+        "Social",
+        "Tamil"
+    ],
+    "III": [
+        "Social",
+        "Science",
+        "Tamil",
+        "Maths",
+        "English"
+    ],
+    "IV": [
+        "Tamil",
+        "Maths",
+        "Social",
+        "Bio-lab",
+        "Bio-lab"
+    ],
+    "V": [
+        "English",
+        "Science",
+        "Maths",
+        "English",
+        "Tamil"
+    ],
+    "VI": [
+        "Social",
+        "Science",
+        "English",
+        "Maths",
+        "Social"
+    ]
+}

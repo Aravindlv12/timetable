@@ -1,0 +1,44 @@
+{
+    "I": [
+        "mini-lab",
+        "mini-lab",
+        "mini-lab",
+        ".NET",
+        "CYBER"
+    ],
+    "II": [
+        ".net-lab",
+        ".net-lab",
+        ".net-lab",
+        "SC",
+        "CLOUD"
+    ],
+    "III": [
+        "CYBER",
+        ".NET",
+        "SC",
+        "mini-lab",
+        "mini-lab"
+    ],
+    "IV": [
+        "CLOUD",
+        ".NET",
+        "CLOUD",
+        "CYBER",
+        "SC"
+    ],
+    "V": [
+        "CYBER",
+        ".NET",
+        "SC",
+        ".net-lab",
+        ".net-lab"
+    ],
+    "VI": [
+        "CLOUD",
+        "CYBER",
+        "CLOUD",
+        "SC",
+        ".NET"
+    ]
+}

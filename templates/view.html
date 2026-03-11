@@ -1,88 +1,141 @@
-<!DOCTYPE html>
 <html>
+
 <head>
-    <title>View Timetable</title>
-    <link rel="stylesheet" href="/static/style.css">
+
+<title>View Timetable</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#3f51b5;
+color:white;
+padding:10px;
+}
+
+td{
+padding:10px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+.day{
+font-weight:bold;
+background:#fafafa;
+}
+
+button{
+padding:10px 16px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.primary{
+background:#3f51b5;
+color:white;
+}
+
+.primary:hover{
+background:#2f3ea5;
+}
+
+.secondary{
+background:#28a745;
+color:white;
+}
+
+.secondary:hover{
+background:#1f7f34;
+}
+
+</style>
+
 </head>
+
 <body>
 
-<h2>View Timetable - {{selected_year}} Year {{selected_section}} Section</h2>
-<table>
+<div class="container">
 
-<tr>
-    <th>Day</th>
-    <th>P1</th>
-    <th>P2</th>
-    <th>P3</th>
-    <th class="break-col"></th>
-    <th>P4</th>
-    <th>P5</th>
-</tr>
+<h2>Timetable - Year {{year}} Section {{section}}</h2>
 
-{% for day in days %}
-<tr>
-
-<td>{{ day }}</td>
-
-<td>{{ timetable.get(day, [""]*5)[0] }}</td>
-<td>{{ timetable.get(day, [""]*5)[1] }}</td>
-<td>{{ timetable.get(day, [""]*5)[2] }}</td>
-{% if loop.first %}
-<td rowspan="{{days|length}}" class="break-col" style="background-color:#fdf25d;;">
-<strong style="font-size:22px;">
-B<br>
- <br>
-R<br>
- <br>
-E<br>
- <br>
-A<br>
- <br>
-K
-
-</strong>
-</td>
-{% endif %}
-
-<td>{{ timetable.get(day, [""]*5)[3] }}</td>
-<td>{{ timetable.get(day, [""]*5)[4] }}</td>
-
-</tr>
-{% endfor %}
-
-</table>
-
-<h3>Subject Faculty Details</h3>
+<div class="card">
 
 <table>
 
 <tr>
-<th>S.No</th>
-<th>Mnemonic</th>
-<th>Subject Code</th>
-<th>Subject</th>
-<th>Faculty</th>
+<th>Day</th>
+<th>P1</th>
+<th>P2</th>
+<th>P3</th>
+<th>P4</th>
+<th>P5</th>
 </tr>
 
-{% for row in faculty_data %}
+{% for day, periods in timetable.items() %}
+
 <tr>
-<td>{{ loop.index }}</td>
-<td>{{ row.mnemonic }}</td>
-<td>{{ row.code }}</td>
-<td>{{ row.subject }}</td>
-<td>{{ row.faculty }}</td>
+
+<td class="day">{{day}}</td>
+
+{% for p in periods %}
+
+<td>{{p}}</td>
+
+{% endfor %}
+
 </tr>
+
 {% endfor %}
 
 </table>
 
-<br>
+</div>
 
-<a href="/create?year={{selected_year}}&section={{selected_section}}">Edit Timetable</a>
-<br>
-<a href="/">Back to Home</a>
+<div class="card">
 
-<br><br>
+<form method="get" action="/create">
+
+<input type="hidden" name="year" value="{{year}}">
+<input type="hidden" name="section" value="{{section}}">
+
+<button class="primary">Edit Timetable</button>
+
+</form>
+
+</div>
+
+</div>
 
 </body>
 

@@ -1,210 +1,458 @@
-<!DOCTYPE html>
 <html>
-<head>
-    <title>Create / Edit Timetable</title>
-    <link rel="stylesheet" href="/static/style.css">
-</head>
-<br><br>
 
-<h3>Subject Faculty Details</h3>
+<head>
+
+<title>Timetable</title>
+
+<style>
+
+body{
+font-family: Arial, sans-serif;
+background:#f4f6f9;
+margin:0;
+padding:20px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:10px;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+margin-bottom:30px;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+}
+
+th{
+background:#3f51b5;
+color:white;
+padding:10px;
+}
+
+td{
+padding:8px;
+border:1px solid #ddd;
+text-align:center;
+}
+
+input{
+width:100%;
+padding:6px;
+border:1px solid #ccc;
+border-radius:4px;
+}
+
+select{
+padding:6px;
+border-radius:4px;
+border:1px solid #ccc;
+}
+
+button{
+padding:8px 14px;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-weight:bold;
+}
+
+.primary{background:#3f51b5;color:white;}
+.secondary{background:#28a745;color:white;}
+.warning{background:#ff9800;color:white;}
+.danger{background:#e53935;color:white;}
+
+#deleteCellBtn:disabled{
+background:#ccc;
+cursor:not-allowed;
+}
+
+.selected{
+background:#c5eaca !important;
+}
+
+</style>
+
+</head>
 
 <body>
 
-<h2>Create / Edit Timetable</h2>
+<div class="container">
 
-<form method="post" action="/save">
-Year:
-<select name="year" onchange="this.form.submit()">
-    {% for y in years %}
-    <option value="{{y}}" {% if selected_year==y %}selected{% endif %}>{{y}}</option>
-    {% endfor %}
-</select>
+<h2>Create Timetable - Year {{year}} Section {{section}}</h2>
 
-Section:
-<select name="section" onchange="this.form.submit()">
-    {% for s in sections %}
-    <option value="{{s}}" {% if selected_section==s %}selected{% endif %}>{{s}}</option>
-    {% endfor %}
-</select>
 
-<br><br>
+<!-- TIMETABLE -->
+
+<div class="card">
+
+<h3>Timetable</h3>
+
+{% if timetable %}
+
+<form method="post" action="/update-timetable">
+
+<input type="hidden" name="year" value="{{year}}">
+<input type="hidden" name="section" value="{{section}}">
 
 <table>
+    <tr>
+        <th>Row</th> <!-- Roman numeral -->
+        {% for p in periods %}
+        <th>{{ p }}</th>
+        {% endfor %}
+    </tr>
 
-<tr>
-<th>Day</th>
-<th>P1</th>
-<th>P2</th>
-<th>P3</th>
-<th class="break-col"></th>
-<th>P4</th>
-<th>P5</th>
-</tr>
-
-{% for day in days %}
-<tr>
-
-<td>{{day}}</td>
-
-<td>
-<select name="{{day}}_P1">
-<option value="">Select</option>
-{% for subj in year_subjects[selected_year] %}
-<option value="{{subj}}" {% if timetable.get(day,[""]*5)[0]==subj %}selected{% endif %}>{{subj}}</option>
-{% endfor %}
-</select>
-</td>
-
-<td>
-<select name="{{day}}_P2">
-<option value="">Select</option>
-{% for subj in year_subjects[selected_year] %}
-<option value="{{subj}}" {% if timetable.get(day,[""]*5)[1]==subj %}selected{% endif %}>{{subj}}</option>
-{% endfor %}
-</select>
-</td>
-
-<td>
-<select name="{{day}}_P3">
-<option value="">Select</option>
-{% for subj in year_subjects[selected_year] %}
-<option value="{{subj}}" {% if timetable.get(day,[""]*5)[2]==subj %}selected{% endif %}>{{subj}}</option>
-{% endfor %}
-</select>
-</td>
-
-{% if loop.first %}
-<td rowspan="{{days|length}}" class="break-col" style="background-color:#fdf25d;">
-<strong style="font-size:22px;">
-B<br><br>
-R<br><br>
-E<br><br>
-A<br><br>
-K
-</strong>
-</td>
-{% endif %}
-
-<td>
-<select name="{{day}}_P4">
-<option value="">Select</option>
-{% for subj in year_subjects[selected_year] %}
-<option value="{{subj}}" {% if timetable.get(day,[""]*5)[3]==subj %}selected{% endif %}>{{subj}}</option>
-{% endfor %}
-</select>
-</td>
-
-<td>
-<select name="{{day}}_P5">
-<option value="">Select</option>
-{% for subj in year_subjects[selected_year] %}
-<option value="{{subj}}" {% if timetable.get(day,[""]*5)[4]==subj %}selected{% endif %}>{{subj}}</option>
-{% endfor %}
-</select>
-</td>
-
-</tr>
-{% endfor %}
-
+    {% for day, periods_row in timetable.items() %}
+    <tr>
+        <!-- Use loop.index0 for 0-based index to pick from row_nums -->
+        <td><b>{{ row_nums[loop.index0] }}</b></td>
+        {% for p in periods_row %}
+        <td>{{ p }}</td>
+        {% endfor %}
+    </tr>
+    {% endfor %}
 </table>
 
 <br>
-<button type="submit">Save Timetable</button>
+
+<button class="secondary">Update Timetable</button>
+
 </form>
 
+{% else %}
 
-<h3>Subject Faculty Details</h3>
+<p>No timetable generated yet.</p>
+
+{% endif %}
+
+</div>
+
+
+<!-- FACULTY -->
+
+<div class="card">
+
+<h3>Faculty Subject Input</h3>
 
 <form method="post" action="/save-faculty">
 
-<input type="hidden" name="year" value="{{selected_year}}">
-<input type="hidden" name="section" value="{{selected_section}}">
+<input type="hidden" name="year" value="{{year}}">
+<input type="hidden" name="section" value="{{section}}">
 
-<table>
+<table id="facultyTable">
 
 <tr>
-<th>S.No</th>
-<th>Mnemonic</th>
-<th>Subject Code</th>
 <th>Subject</th>
-<th>Faculty</th>
+<th>Teacher</th>
+<th>Type</th>
+<th>Occurrence</th>
 </tr>
 
-{% for row in faculty_data %}
-<tr>
+{% if faculty and faculty|length > 0 %}
 
-<td>{{loop.index}}</td>
+{% for f in faculty %}
+
+<tr onclick="selectFacultyRow(this)">
 
 <td>
-<input type="text"
-       name="mnemonic_{{loop.index}}"
-       value="{{row.mnemonic}}"
-       style="width:80px;">
+<input name="subject_{{loop.index}}" value="{{f['subject']}}">
 </td>
 
 <td>
-<input type="text"
-       name="code_{{loop.index}}"
-       value="{{row.code}}"
-       style="width:80px;">
-</td>
-
-<td>
-{{row.subject}}
+<input name="teacher_{{loop.index}}" value="{{f['teacher']}}">
 </td>
 
 <td>
 
-<select name="faculty_{{loop.index}}">
-
-<option value="">Select</option>
-
-{% for f in faculty_list %}
-
-<option value="{{f}}"
-{% if row.faculty == f %}selected{% endif %}
->
-{{f}}
-</option>
-
-{% endfor %}
-
+<select name="type_{{loop.index}}">
+<option value="theory" {% if f['type']=="theory" %}selected{% endif %}>Theory</option>
+<option value="lab" {% if f['type']=="lab" %}selected{% endif %}>Lab</option>
 </select>
 
 </td>
 
+<td>
+<input type="number" name="occurrence_{{loop.index}}" value="{{f['occurrence']}}" oninput="updateTotals()">
+</td>
+
 </tr>
+
 {% endfor %}
+
+{% else %}
+
+<tr onclick="selectFacultyRow(this)">
+
+<td><input name="subject_1"></td>
+<td><input name="teacher_1"></td>
+
+<td>
+<select name="type_1">
+<option value="theory">Theory</option>
+<option value="lab">Lab</option>
+</select>
+</td>
+
+<td>
+<input type="number" name="occurrence_1" oninput="updateTotals()">
+</td>
+
+</tr>
+
+{% endif %}
 
 </table>
 
 <br>
 
-<button type="submit">Save Faculty Details</button>
+<button type="button" class="warning" onclick="addRow()">Add Row</button>
+
+<button type="button" id="deleteCellBtn" onclick="deleteSelected()" disabled>
+Delete Selected
+</button>
+
+<br><br>
+
+<b>Total Subjects:</b> <span id="totalSubjects">0</span>
+<br>
+<b>Total Classes Reserved:</b> <span id="totalClasses">0</span> / 30
+
+<br><br>
+
+<button class="primary">Save Faculty</button>
 
 </form>
 
 <br>
-<a href="/view?year={{selected_year}}&section={{selected_section}}">View Timetable</a>
-<br>
-<a href="/">Back to Home</a>
-<br><br>
-</body>
-</html>
+
+<button class="secondary" onclick="copyToSectionB()">Copy A → B Section</button>
+
+</div>
+
+
+<!-- GENERATE -->
+
+<div class="card">
+
+<h3>Generate Timetable</h3>
+
+<form method="post" action="/generate" onsubmit="return validateTotal()">
+
+<input type="hidden" name="year" value="{{year}}">
+<input type="hidden" name="section" value="{{section}}">
+
+<button class="secondary">Generate Timetable</button>
+
+</form>
+
+</div>
+
+</div>
+
+
 <script>
-    document.addEventListener("DOMContentLoaded", function() {
-        const selects = document.querySelectorAll("table select");
-        selects.forEach(function(sel) {
-            if(sel.value) {
-                sel.classList.add("filled");
-            }
-            sel.addEventListener("change", function() {
-                if(sel.value) {
-                    sel.classList.add("filled");
-                } else {
-                    sel.classList.remove("filled");
-                }
-            });
-        });
-    });
+
+let rowCount = parseInt("{{ faculty|length if faculty else 1 }}");
+
+let selectedCell=null;
+let selectedRow=null;
+
+
+function addRow(){
+
+rowCount++;
+
+let table=document.getElementById("facultyTable");
+
+let row=table.insertRow();
+
+row.setAttribute("onclick","selectFacultyRow(this)");
+
+row.innerHTML=`
+<td><input name="subject_${rowCount}"></td>
+<td><input name="teacher_${rowCount}"></td>
+<td>
+<select name="type_${rowCount}">
+<option value="theory">Theory</option>
+<option value="lab">Lab</option>
+</select>
+</td>
+<td>
+<input type="number" name="occurrence_${rowCount}" oninput="updateTotals()">
+</td>
+`;
+
+updateTotals();
+
+}
+
+
+function selectCell(cell){
+
+clearSelections();
+
+selectedCell=cell;
+
+cell.classList.add("selected");
+
+document.getElementById("deleteCellBtn").disabled=false;
+
+}
+
+
+function selectFacultyRow(row){
+
+clearSelections();
+
+selectedRow=row;
+
+row.classList.add("selected");
+
+document.getElementById("deleteCellBtn").disabled=false;
+
+}
+
+
+function clearSelections(){
+
+if(selectedCell){
+selectedCell.classList.remove("selected");
+selectedCell=null;
+}
+
+if(selectedRow){
+selectedRow.classList.remove("selected");
+selectedRow=null;
+}
+
+}
+
+
+function deleteSelected(){
+
+if(selectedCell){
+
+selectedCell.value="";
+
+selectedCell.classList.remove("selected");
+
+selectedCell=null;
+
+}
+
+else if(selectedRow){
+
+selectedRow.remove();
+
+selectedRow=null;
+
+updateTotals();
+
+}
+
+document.getElementById("deleteCellBtn").disabled=true;
+
+}
+
+
+function updateTotals(){
+
+let occInputs=document.querySelectorAll("input[name^='occurrence_']");
+
+let totalClasses=0;
+let totalSubjects=0;
+
+occInputs.forEach(input=>{
+
+if(input.value){
+
+totalClasses+=parseInt(input.value);
+
+totalSubjects++;
+
+}
+
+});
+
+document.getElementById("totalSubjects").innerText=totalSubjects;
+document.getElementById("totalClasses").innerText=totalClasses;
+
+}
+
+
+function validateTotal(){
+
+let total=parseInt(document.getElementById("totalClasses").innerText);
+
+if(total!=30){
+
+alert("Total classes must equal 30");
+
+return false;
+
+}
+
+return true;
+
+}
+
+
+function copyToSectionB(){
+
+if("{{section}}"!=="A"){
+
+alert("Copy works only from Section A");
+
+return;
+
+}
+
+fetch("/copy-faculty",{
+
+method:"POST",
+
+headers:{"Content-Type":"application/json"},
+
+body:JSON.stringify({
+
+year:"{{year}}",
+
+from_section:"A",
+
+to_section:"B"
+
+})
+
+})
+
+.then(res=>res.json())
+
+.then(data=>{
+
+alert("Faculty copied to Section B");
+
+});
+
+}
+
+
+window.onload=updateTotals;
+
 </script>
+
+</body>
+
+</html>
